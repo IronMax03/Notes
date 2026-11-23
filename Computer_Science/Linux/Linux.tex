@@ -27,21 +27,21 @@
 \subsection{Linux File Structure}
 \begin{tabular}{C L}
     /boot       & Boot loader files\\
-    /bin        & executable binaries\\
-    /home       & Users home directory\\
-    /etc        & system config files\\
-    /var/log    & log files\\
-    /usr/local  & software manualy compiled or installed manually\\
-    /dev/null   & when data is sent to this file, the data disappears.\\
+    /bin        & Executable binaries\\
+    /home       & Users' home directories\\
+    /etc        & System config files\\
+    /var/log    & Log files\\
+    /usr/local  & Software compiled or installed manually\\
+    /dev/null   & When data is sent to this file, the data disappears.\\
 \end{tabular}
 
-\subsubsection{Path shortcute}
+\subsubsection{Path shortcuts}
 \begin{tabular}{C L}
-    $\tilde{ }$       & home directory\\
-    /       & root directory\\
-    .       & current directory\\
-    ..      & parent directory\\
-    -       & previous directory\\
+    \textasciitilde{} & Home directory\\
+    /       & Root directory\\
+    .       & Current directory\\
+    ..      & Parent directory\\
+    -       & Previous directory\\
 \end{tabular}
 
 \subsection{Linux Terminal}
@@ -53,12 +53,18 @@
     uptime    & Display how long the system has been running. \\
     man       & Display the manual for a command. (Tap q to quit)\\
     sleep 10  & Wait 10 seconds before stopping.\\
-    yes hello & print \texttt{hello} until the program is killed.\\
-    cmd \&    & run \texttt{cmd} in the background.\\
+    yes hello & Print \texttt{hello} until the program is killed.\\
+    cmd \&    & Run \texttt{cmd} in the background.\\
+    jobs      & List the background jobs of this shell.\\
+    fg        & Bring a background job to the foreground.\\
+    bg        & Resume a paused job in the background.\\
+    Ctrl + C  & Stop the running command.\\
+    Ctrl + Z  & Pause the running command.\\
     date      & Display the current date and time. \\
 \end{tabular}
 \begin{tabular}{C L}
-date "+Y-m-d 00:00:00" & set the date and time. \\
+date "+\%Y-\%m-\%d \%H:\%M:\%S" & Display a formatted date. \\
+sudo date -s "2026-11-21 16:00" & Set the date and time. \\
 \end{tabular}
 
 
@@ -68,8 +74,9 @@ date "+Y-m-d 00:00:00" & set the date and time. \\
     ls      & List files in the current directory. \\
     ls -l   & List files with detailed information. \\
     ls -a   & List all files, including hidden ones. \\
+    ls -i   & List files with their inode numbers. \\
     pwd     & Print the current working directory. \\
-    open    & Open a file with the default application. \\
+    xdg-open & Open a file with the default application. \\
     mkdir   & Create a new directory. \\
     rm      & Remove a file. \\
     rm -rf  & Remove a directory and its contents. \\
@@ -83,7 +90,8 @@ date "+Y-m-d 00:00:00" & set the date and time. \\
     head    & Display the first few lines of a file. \\
     stat    & Display detailed information about a file. \\
 \end{tabular}\\
-\footnotesize{To search the command history press \texttt{Ctrl + r}.}
+\footnotesize{To search the command history press \texttt{Ctrl + r}.}\\
+\footnotesize{Reading \texttt{ls -l}: in \texttt{-rwxr-xr-- 1 tom staff}, the first character is the type (\texttt{-} file, \texttt{d} directory), then three \texttt{rwx} groups for the owner (\texttt{tom}), the group (\texttt{staff}) and others.}
 
 \subsubsection{OS Commands}
 \begin{tabular}{C L}
@@ -94,23 +102,40 @@ date "+Y-m-d 00:00:00" & set the date and time. \\
     id                      & Display user ID and group ID information. \\
     id -u                   & Display the user ID. \\
     id -g                   & Display the group ID. \\
-    nproc                   & show the number of processing units (CPU cores).\\
+    nproc                   & Show the number of CPU cores.\\
+    free -h                 & Show RAM and swap usage. \\
+    swapon --show           & Show the swap space in use. \\
+    df -h                   & Show free and used space on each disk. \\
+    du -sh dir              & Show the total size of \texttt{dir}. \\
+    lsblk                   & List disks and their partitions. \\
+    mount                   & List mounted file systems. \\
     ps                      & Display currently running processes. \\
-    ps -ef                  & Display currently running processes for all users. \\
+    ps -ef                  & Display running processes for all users. \\
+    ps -ef | grep nginx     & Find \texttt{nginx} processes and PIDs. \\
+    pgrep nginx             & Display only the PIDs of \texttt{nginx}. \\
     top                     & Show the current processes running alongside\\
                             & the cpu and ram usage.\\
-    kill                    & Terminate a process by its PID. \\
+    htop                    & Interactive version of \texttt{top}.\\
+    kill                    & Terminate a process by its PID (signal 15). \\
     kill -9                 & Forcefully terminate a process by its PID. \\
-    kill -15                & terminate and clean a process by its PID. \\
+    kill -15                & Ask a process to terminate cleanly by its PID. \\
     reboot                  & Restart the system. \\
     poweroff                & Shut down the system. \\
     useradd                 & Add a new user. \\
+    adduser                 & Add a new user interactively (Ubuntu). \\
+    usermod -aG sudo user   & Add \texttt{user} to the \texttt{sudo} (admin) group. \\
+    groups user             & List the groups of \texttt{user}. \\
     userdel                 & Delete a user. \\
     passwd                  & Change a user's password. \\
     su - user               & Switch to another user. \\
     chown user file         & Change the owner of a file to \texttt{user}. \\
     chown user:group file   & Change the owner and group of a file. \\
-    chmod flag file -u tom  & Change the permissions of \texttt{file} for user \texttt{tom}. \\
+    chmod u+x file          & Add execute permission for the owner (\texttt{u}). \\
+    chmod g-w file          & Remove write permission for the group (\texttt{g}). \\
+    chmod o=r file          & Set others' (\texttt{o}) permission to read only. \\
+    chmod 755 file          & Set permissions as numbers: r=4, w=2, x=1\\
+                            & (owner rwx, group r-x, others r-x). \\
+    setfacl -m u:tom:rw file & Give user \texttt{tom} read/write on \texttt{file}. \\
     chmod +x file           & Add execute permission to a file. \\
     chmod +r file           & Add read permission to a file. \\
     chmod +w file           & Add write permission to a file. \\
@@ -118,47 +143,57 @@ date "+Y-m-d 00:00:00" & set the date and time. \\
     chmod -r file           & Remove read permission from a file. \\
     chmod -w file           & Remove write permission from a file. \\
 \end{tabular}\\
+In \texttt{htop}, \texttt{VIRT} is the virtual address space of a process, \texttt{RES} the part currently held in RAM, and \texttt{SHR} the shareable part of \texttt{RES}.\\
 An alternative way of shutting down or reboot is to use \texttt{shutdown [OPTION] [TIME] [MESSAGE]} where \texttt{MESSAGE} shows a message to all users. \\
 \begin{tabular}{L L}
     \textbf{[TIME]}    & \\
-    \texttt{now}       & run shutdown instantly.\\
-    \texttt{+m}        & run shutdown after \texttt{m} minutes.\\
-    \texttt{hh:mm}     & run shutdown at the absolute time \texttt{hh:mm}.\\
+    \texttt{now}       & Run shutdown instantly.\\
+    \texttt{+m}        & Run shutdown after \texttt{m} minutes.\\
+    \texttt{hh:mm}     & Run shutdown at the absolute time \texttt{hh:mm}.\\
     \textbf{[OPTION]}  & \\
-    \texttt{-P}        & This is the default option.\\
-    \texttt{-H}        & Halt\\
-    \texttt{-r}        & reboot\\
-    \texttt{--no-wall} & shutdown without warning.\\
+    \texttt{-P}        & Power off (default option).\\
+    \texttt{-H}        & Halt.\\
+    \texttt{-r}        & Reboot.\\
+    \texttt{-c}        & Cancel a scheduled shutdown.\\
+    \texttt{--no-wall} & Shut down without warning the users.\\
 \end{tabular}
 
 \subsection{Daemons}
-Daemons are a type of process.
+Daemons are background processes. A service is a daemon managed by the OS (e.g. \texttt{nginx}, \texttt{ssh}).
 \subsubsection{Systemd}
 Systemd is the most widely used init system and service manager in modern Linux distributions.
 It is used in distributions such as Ubuntu, Debian, Fedora, and many others.\\
 \begin{tabular}{C L}
-    systemctl start service     & Start a service. \\
-    systemctl stop service      & Stop a service. \\
-    systemctl restart service   & Restart a service. \\
-    systemctl status service    & Check the status of a service. \\
-    systemctl enable service    & Enable a service to start on boot. \\
-    systemctl disable service   & Disable a service from starting on boot. \\
-    systemctl daemon-reload     & Reload the systemd manager configuration. \\
-    systemctl reset-failed service     & Reset the failed state of a service. \\
+    systemctl start service         & Start \texttt{service}. \\
+    systemctl stop service          & Stop \texttt{service}. \\
+    systemctl restart service       & Restart \texttt{service}. \\
+    systemctl status service        & Show status of a service (and its PID). \\
+    systemctl enable service        & Enable a service to start on boot. \\
+    systemctl disable service       & Disable a service from starting on boot. \\
+    systemctl daemon-reload         & Reload the systemd manager configuration. \\
+    systemctl reset-failed service  & Reset the failed state of a service. \\
+    journalctl -u service           & View logs for a specific service. \\
+    journalctl -n 100 -u service    & View the last 100 log entries for a\\
+                                    & specific service. \\
+    --no-pager                      & Disable paging of log output. \\
+\end{tabular}
 
-    journalctl -u service        & View logs for a specific service. \\
-    journalctl -n 100 -u service & View the last 100 log entries for a\\
-                                 & specific service. \\
-    --no-pager                   & Disable paging of log output. \\
+\subsubsection{service}
+This is the older command from \texttt{SysV} init, the predecessor of \texttt{systemd}. On most modern Linux distributions, \texttt{service} calls \texttt{systemd} behind the scenes.\\
+\begin{tabular}{C L}
+service name start   & Start the service \texttt{name}.\\
+service name stop    & Stop the service \texttt{name}.\\
+service name restart & Restart the service \texttt{name}.\\
+service name status  & Check the status of the service \texttt{name}.\\
 \end{tabular}
 
 \subsubsection{OpenRC}
 OpenRC is an alternative init system and service manager used in some Linux distributions, such as Alpine Linux and Gentoo.\\
 \begin{tabular}{C L}
-rc-service myService start & Start a service. \\
-rc-service myService stop  & Stop a service. \\
-rc-service myService restart & Restart a service. \\
-rc-service myService status  & Check the status of a service. \\
+rc-service myService start      & Start a service. \\
+rc-service myService stop       & Stop a service. \\
+rc-service myService restart    & Restart a service. \\
+rc-service myService status     & Check the status of a service. \\
 rc-update add myService default & Enable a service to start on boot. \\
 rc-update del myService default & Disable a service from starting on boot. \\
 \end{tabular}
@@ -189,16 +224,16 @@ rc-update del myService default & Disable a service from starting on boot. \\
     \$0             & The name of the script. \\
     \$1, \$2, ...   & Positional parameters for script arguments. \\
     grep            & Search for a pattern in a file or input. \\
-    exec            & Execute a command. \\
+    exec            & Replace the shell with a command. \\
     exit            & Exit the script. \\
 \end{tabular}
 
 \subsubsection{Networking Commands}
-The below commands requires the \texttt{net-tools} package to be installed on the system.\\
+\texttt{ifconfig} and \texttt{arp} require the \texttt{net-tools} package (\texttt{sudo apt install net-tools}).\\
 \begin{tabular}{C L}
 ifconfig            & Displays IP address.\\
-ping                & Returns packet loss between two the device and a\\
-                    & destination.\\
+ping                & Tests the connection and packet loss between the\\
+                    & device and a destination.\\
 traceroute          & Traces the path packets take to a destination.\\
 nslookup            & Returns IP address information for a domain name.\\
 arp -a              & Displays the ARP table, which maps IP addresses to\\
@@ -211,23 +246,65 @@ curl ifconfig.me    & Display machine's public IPv4 address.\\
 
 \subsection{SSH connection}
 \begin{tabular}{C L}
-    ssh -i \~/.ssh/myKey user@ipv4   & Connect to a remote host via SSH. \\
+    ssh -i \textasciitilde/.ssh/myKey user@ipv4   & Connect to a remote host via SSH. \\
     exit            & Exit the SSH session. \\
     Ctrl + D        & Exit the SSH session. \\
 \end{tabular}
 
 \subsection{nginx}
-\texttt{nginx} is a software used to run a server on linux.\\
+\texttt{nginx} is a web server program that runs as a service.\\
+\begin{tabular}{C L}
+    sudo apt install nginx       & Install nginx. \\
+    sudo service nginx start     & Start nginx (also \texttt{stop}, \texttt{restart}). \\
+    sudo nginx -t                & Test the configuration files for errors. \\
+\end{tabular}\\
+To publish a site: put the page in \texttt{/var/www/mysite}, write a descriptor in \texttt{/etc/nginx/sites-available}, then remove the \texttt{default} site, link the descriptor in \texttt{/etc/nginx/sites-enabled} and restart nginx:
+\begin{minted}[fontsize=\footnotesize, bgcolor=LightGray]{bash}
+cd /etc/nginx/sites-enabled
+sudo rm default
+sudo ln -s ../sites-available/name.ch name.ch
+sudo nginx -t && sudo service nginx restart
+\end{minted}
+
+\subsubsection{Example of \texttt{/var/www/mysite/index.html}}
+\begin{minted}[fontsize=\footnotesize, bgcolor=LightGray]{html}
+<html>
+    <head><title>Simon’s Web Site</title></head>
+    <body>
+        <h1>Welcome to Simon’s homepage</h1>
+    </body>
+</html>
+\end{minted}
+
+\subsubsection{Example of \texttt{/etc/nginx/sites-available/name.ch}}
+\begin{minted}[fontsize=\footnotesize, bgcolor=LightGray]{nginx}
+server {
+    listen 80 default;
+    root /var/www/mysite;
+    index index.html;
+    server_name name.ch www.name.ch;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+\end{minted}
+To use PHP, install it with \texttt{sudo apt install php8.5-cli php8.5-cgi php8.5-fpm}, rename \texttt{index.html} to \texttt{index.php}, set \texttt{index index.php;} and add this inside the \texttt{server} block:
+\begin{minted}[fontsize=\footnotesize, bgcolor=LightGray]{nginx}
+location ~ \.php$ {
+    include snippets/fastcgi-php.conf;
+    fastcgi_pass unix:/run/php/php8.5-fpm.sock;
+}
+\end{minted}
 
 \subsection{Cron}
 Cron is a time-based job scheduler. It allows users to schedule tasks (commands or scripts) to run automatically at specified intervals.\\
 \subsubsection{Basics}
 \begin{tabular}{C L}
-    crontab -l        & List the current user's crontab. \\
-    crontab -e        & Edit the current user's crontab. \\
-    crontab -r        & Remove the current user's crontab. \\
-    crontab filename  & Install a new crontab from a file. \\
-    crond            & The cron daemon sometime also called \texttt{cron}. \\
+    crontab -l          & List the current user's crontab. \\
+    crontab -e          & Edit the current user's crontab. \\
+    crontab -r          & Remove the current user's crontab. \\
+    crontab filename    & Install a new crontab from a file. \\
+    crond               & The cron daemon, sometimes also called \texttt{cron}. \\
 \end{tabular}
 
 \subsubsection{Syntax}
@@ -239,7 +316,7 @@ Cron is a time-based job scheduler. It allows users to schedule tasks (commands 
     0 0 1 * * command & Run \texttt{command} at midnight on the first day of every month. \\
     0 0 1 1 * command & Run \texttt{command} at midnight on January 1st every year. \\
 \end{tabular}
-After the time and date fields, you can specify the command to be executed (note that cron dont use \$PATH so you need to use absolute paths). Example:
+After the time and date fields, you can specify the command to be executed (note that cron runs with a minimal \$PATH, so you need to use absolute paths). Example:
 \begin{minted}[fontsize=\footnotesize, bgcolor=LightGray]{bash}
 0 0 * * 0 /usr/bin/python3 /home/user/myscript.py
 0 5 * * * /sbin/reboot
@@ -248,10 +325,10 @@ This will run the Python script \texttt{myscript.py} at midnight every Sunday an
 
 \subsection{package managers}
 \begin{tabular}{C L}
-    apt     & Debian-based(include ubuntu) package manager. \\
+    apt     & Debian-based (includes Ubuntu) package manager. \\
     apk     & Alpine Linux package manager. \\
-    yum     & Red Hat-based package manager. \\
-    dnf     & Fedora-based package manager. \\
+    yum     & Older Red Hat-based package manager (replaced by \texttt{dnf}). \\
+    dnf     & Fedora and Red Hat-based package manager. \\
     pacman  & Arch Linux package manager. \\
     brew    & Alternative package manager for macOS and many Linux\\
             & distributions. \\
@@ -260,7 +337,7 @@ This will run the Python script \texttt{myscript.py} at midnight every Sunday an
 \subsubsection{apk}
 \begin{tabular}{C L}
     update              & Update repository indexes. \\
-    upgrade             & Install upgrades available from repositories . \\
+    upgrade             & Install upgrades available from repositories. \\
     list                & List all available packages. \\
     add pkg             & Install a package named \texttt{pkg}. \\
     del pkg             & Remove a package named \texttt{pkg}. \\
@@ -276,24 +353,26 @@ This will run the Python script \texttt{myscript.py} at midnight every Sunday an
     list --upgradable   & List all packages that can be upgraded. \\
     install pkg         & Install a package named \texttt{pkg}. \\
     remove pkg          & Remove a package named \texttt{pkg}. \\
+    autoremove          & Remove packages that are no longer needed. \\
     search pkg          & Search for a package named \texttt{pkg}. \\
-\end{tabular}
+\end{tabular}\\
+\footnotesize{To keep the system up to date: \texttt{sudo apt update \&\& sudo apt upgrade}.}
 
 \subsubsection{brew}
 \begin{tabular}{C L}
     update              & Update the package list. \\
     upgrade             & Upgrade all installed packages to their latest versions. \\
-    list                & List all available packages. \\
+    list                & List installed packages. \\
     install pkg         & Install a package named \texttt{pkg}. \\
-                        & \texttt{--only-dependencies} self explenatory.\\
+                        & \texttt{--only-dependencies} installs only its dependencies.\\
     uninstall pkg       & Remove a package named \texttt{pkg}. \\
-    bundle install pkg  & Install a package named \texttt{pkg} and its dependencies. \\
+    bundle              & Install all packages listed in a \texttt{Brewfile}. \\
 \end{tabular}
 
 \subsection{Tips}
 \subsubsection{Render a website as an app}
-If a app is not available for linux but can be used on a web browser (eg: outlook, spotify, etc.). you can use the command \texttt{chromium-browser --app=siteUrl}
-(eg: \texttt{chromium-browser --app=https://outlook.office365.com/mail}). Create a file \texttt{\textasciitilde/.local/share/applications/outlook.desktop} with the following inside:
+If an app is not available for Linux but can be used in a web browser (e.g. Outlook, Spotify), you can use the command \texttt{chromium-browser --app=siteUrl}
+(e.g. \texttt{chromium-browser --app=https://outlook.office365.com/mail}). Create a file \texttt{\textasciitilde/.local/share/applications/outlook.desktop} with the following inside:
 \begin{minted}[fontsize=\footnotesize, bgcolor=LightGray]{bash}
 [Desktop Entry]
 Name=Outlook
@@ -304,6 +383,156 @@ Type=Application
 Categories=Network;Email;
 StartupWMClass=outlook.office.com__mail
 \end{minted}
+
+\subsection{Examples}
+Examples for the commands above that are listed without a concrete use.
+
+\subsubsection{General Commands}
+\begin{tabular}{C L}
+    history 20   & Show the last 20 commands. \\
+    cal 11 2026  & Show the calendar of November 2026. \\
+    man ls       & Show the manual of \texttt{ls}. \\
+    sleep 100 \& & Run \texttt{sleep 100} in the background. \\
+    jobs         & List the background jobs. \\
+    fg \%1       & Bring job 1 to the foreground. \\
+    bg \%1       & Resume paused job 1 in the background. \\
+\end{tabular}
+
+\subsubsection{Path shortcuts}
+\begin{tabular}{C L}
+    cd \textasciitilde{} & Go to your home directory. \\
+    cd /         & Go to the root directory. \\
+    ./script.sh  & Run a script in the current directory. \\
+    cd ..        & Go to the parent directory. \\
+    cd -         & Go back to the previous directory. \\
+\end{tabular}
+
+\subsubsection{File navigation and editing}
+\begin{tabular}{C L}
+    cd /var/www        & Go to \texttt{/var/www}. \\
+    ls -l /etc         & Detailed list of \texttt{/etc}. \\
+    ls -a \textasciitilde{} & List all files of home, hidden ones too. \\
+    ls -i notes.txt    & Show the inode number of a file. \\
+    xdg-open cv.pdf    & Open \texttt{cv.pdf} in the default app. \\
+    mkdir mysite       & Create the directory \texttt{mysite}. \\
+    rm notes.txt       & Delete \texttt{notes.txt}. \\
+    rm -rf olddir      & Delete \texttt{olddir} and its contents. \\
+    cp a.txt b.txt     & Copy \texttt{a.txt} to \texttt{b.txt}. \\
+    cp -r dir1 dir2    & Copy a directory. \\
+    mv a.txt b.txt     & Rename \texttt{a.txt} to \texttt{b.txt}. \\
+    mv a.txt /tmp      & Move \texttt{a.txt} into \texttt{/tmp}. \\
+    touch index.html   & Create an empty \texttt{index.html}. \\
+    cat hello.txt      & Print \texttt{hello.txt}. \\
+    more /var/log/syslog & Read a long file page by page. \\
+    tail -n 20 app.log & Show the last 20 lines. \\
+    tail -f app.log    & Follow new lines of \texttt{app.log}. \\
+    head -n 5 app.log  & Show the first 5 lines. \\
+    stat notes.txt     & Show size, owner, dates of a file. \\
+\end{tabular}
+
+\subsubsection{OS Commands}
+\begin{tabular}{C L}
+    sudo apt update          & Run \texttt{apt update} as superuser. \\
+    du -sh /var/log          & Total size of \texttt{/var/log}. \\
+    kill 10385               & Terminate process 10385. \\
+    kill -9 10385            & Force-kill process 10385. \\
+    kill -15 10385           & Ask process 10385 to stop cleanly. \\
+    sudo useradd -m tom      & Add user \texttt{tom} with a home. \\
+    sudo adduser tom         & Add user \texttt{tom} interactively. \\
+    sudo usermod -aG sudo tom & Make \texttt{tom} an admin. \\
+    groups tom               & List \texttt{tom}'s groups. \\
+    sudo userdel -r tom      & Delete \texttt{tom} and his home. \\
+    sudo passwd tom          & Change \texttt{tom}'s password. \\
+    su - tom                 & Become user \texttt{tom}. \\
+    chown tom notes.txt      & Make \texttt{tom} the owner. \\
+    chown tom:staff notes.txt & Set owner \texttt{tom}, group \texttt{staff}. \\
+    chmod u+x script.sh      & Owner may execute the script. \\
+    chmod g-w notes.txt      & Group may no longer write. \\
+    chmod o=r notes.txt      & Others may only read. \\
+    chmod 755 script.sh      & rwx for owner, r-x for the others. \\
+    chmod 644 notes.txt      & rw- for owner, r-- for the others. \\
+    chmod +x script.sh       & Make a script executable. \\
+\end{tabular}\\
+\texttt{sudo shutdown -r +5 "Reboot for updates"} reboots in 5 minutes and warns all users.
+
+\subsubsection{Daemons}
+\begin{tabular}{C L}
+    sudo systemctl restart nginx & Restart nginx (systemd). \\
+    sudo systemctl enable nginx  & Start nginx at boot. \\
+    systemctl status nginx       & Status and PID of nginx. \\
+    journalctl -n 100 -u nginx   & Last 100 log lines of nginx. \\
+    journalctl -u nginx --no-pager & nginx logs without paging. \\
+    sudo service nginx restart   & Restart nginx (\texttt{service}). \\
+    rc-service nginx start       & Start nginx (OpenRC). \\
+    rc-update add nginx default  & Start nginx at boot (OpenRC). \\
+\end{tabular}
+
+\subsubsection{Shell Scripting}
+\begin{tabular}{C L}
+    ls -l > files.txt     & Save the listing (overwrite). \\
+    echo hi >> log.txt    & Add a line to \texttt{log.txt}. \\
+    sort < names.txt      & Sort the lines of a file. \\
+    ps -ef | grep sleep   & Find the \texttt{sleep} processes. \\
+    mkdir site \&\& cd site & Enter \texttt{site} only if it was created. \\
+    grep error app.log    & Lines of \texttt{app.log} with \texttt{error}. \\
+    exec bash             & Replace the shell with a new bash. \\
+    exit 1                & End a script with an error status. \\
+\end{tabular}\\
+Script \texttt{check.sh} using \texttt{echo}, \texttt{read}, \texttt{if}, \texttt{for}, \texttt{while}, \texttt{\$0} and \texttt{\$1}. Run it with \texttt{chmod +x check.sh} then \texttt{./check.sh notes.txt}:
+\begin{minted}[fontsize=\footnotesize, bgcolor=LightGray]{bash}
+#!/bin/bash
+echo "Script $0 checks $1"
+if [ -f "$1" ]; then
+    echo "$1 is a file"
+elif [ -d "$1" ]; then
+    echo "$1 is a directory"
+else
+    echo "$1 not found"
+    exit 1
+fi
+for i in 1 2 3; do
+    echo "Loop $i"
+done
+read -p "Your name: " name
+while [ -z "$name" ]; do
+    read -p "Name cannot be empty: " name
+done
+echo "Hello $name"
+\end{minted}
+
+\subsubsection{Networking Commands}
+\begin{tabular}{C L}
+    ping -c 4 google.ch   & Send 4 packets to \texttt{google.ch}. \\
+    traceroute google.ch  & Path to \texttt{google.ch}. \\
+    nslookup google.ch    & IP address of \texttt{google.ch}. \\
+    arp 192.168.1.1       & ARP entry of \texttt{192.168.1.1}. \\
+    curl example.com      & Print the page \texttt{example.com}. \\
+    ssh -i \textasciitilde/.ssh/myKey tom@10.0.0.5 & Log in to \texttt{10.0.0.5}. \\
+\end{tabular}
+
+\subsubsection{Cron}
+\begin{tabular}{C L}
+    crontab mycron.txt    & Install the jobs in \texttt{mycron.txt}. \\
+\end{tabular}
+
+\subsubsection{package managers}
+\begin{tabular}{C L}
+    sudo apt update          & Refresh the package list. \\
+    sudo apt upgrade         & Upgrade installed packages. \\
+    apt list --upgradable    & Packages with updates. \\
+    sudo apt install nginx   & Install nginx. \\
+    sudo apt remove nginx    & Remove nginx. \\
+    sudo apt autoremove      & Remove unneeded packages. \\
+    apt search php           & Search for PHP packages. \\
+    apk add nginx            & Install nginx (Alpine). \\
+    apk del nginx            & Remove nginx (Alpine). \\
+    apk info nginx           & Details of nginx (Alpine). \\
+    sudo dnf install nginx   & Install nginx (Fedora/Red Hat). \\
+    sudo yum install nginx   & Install nginx (older Red Hat). \\
+    sudo pacman -S nginx     & Install nginx (Arch). \\
+    brew install wget        & Install wget (brew). \\
+    brew uninstall wget      & Remove wget (brew). \\
+\end{tabular}
 \end{multicols}
 
 \end{document}
