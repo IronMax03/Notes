@@ -261,6 +261,16 @@ Refer to earlier capturing groups in the pattern or in replacements. Prefer raw 
                                                         & numeric/named groups.\\
 \end{tabular}
 
+\subsection{Garbage Collector}
+\texttt{gc} is a library used to explicitely call the garbage collector.
+\begin{tabular}{C L}
+    .enable()               & Enable automatic garbage collection. \\
+    .disable()              & Disable automatic garbage collection. \\
+    .isenabled()            & Return true if the automatic garbage collection in enable and false otherwise. \\
+    .collect(generation=2)  & Return how many object are instantiated. \\
+    .getrefcount(x)         & Output the amount of memory references used \texttt{x}. \\
+\end{tabular}
+
 \subsection{File Handling}
 \begin{tabular}{C L}
     open(s, arg)    & returns a a file object from a file at path \texttt{s}.\\
@@ -350,9 +360,11 @@ class ClassName(parent1, parent2, ...):
                     & leading zeros.\\
     s[i:j]          & Slicing, returns substring from index \texttt{i}\\
                     & to \texttt{j-1}.\\
+    .rsplit(",")    & split the string at the characters \texttt{,} into a list.\\
+    .rsplit(",",1)  & limitate the split to the first ocurence of \texttt{,}.\\
 \end{tabular}
 
-\subsection{Sequence Generation}
+\subsection{Sequence Generators}
 The following function are made to be used inside a for loop.
 \begin{tabular}{C L}
     range(n)                    & returns \texttt{[0,1, ...,n]}\\
