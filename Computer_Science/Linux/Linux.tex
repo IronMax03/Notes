@@ -231,6 +231,12 @@ rc-update del myService default & Disable a service from starting on boot. \\
 \subsubsection{Networking Commands}
 \texttt{ifconfig} and \texttt{arp} require the \texttt{net-tools} package (\texttt{sudo apt install net-tools}).\\
 \begin{tabular}{C L}
+ip a                & Native linux commend that output the machine network\\
+                    & configuration.\\
+ip addr             & Equivalent to \texttt{ip a}.\\
+ip address          & Equivalent to \texttt{ip a}.\\
+ip route            & Show routing table.\\
+traceroute 0.0.0.0  & List the machines and delays the packet goes thru. \\
 ifconfig            & Displays IP address.\\
 ping                & Tests the connection and packet loss between the\\
                     & device and a destination.\\
@@ -243,6 +249,22 @@ curl                & Transfers data from or to a server, using various\\
                     & protocols.\\
 curl ifconfig.me    & Display machine's public IPv4 address.\\
 \end{tabular}
+
+\subsubsection{Networking Security}
+\subsubsection{ufw}
+Standing for uncomplicated firewall, \texttt{ufw} is a easy to use netfilter firewall. All the following commends must be preceded by \texttt{ufw}:
+\begin{tabular}{C L}
+enable          &  Enable with the default setup.\\
+disable         &  Disable with the default setup.\\
+status          & Show if \texttt{ufw} is enable or disble.\\
+status verbose  & Show which feature of \texttt{ufw} is enable.\\
+allow P         & Allow the port \texttt{P}.\\
+allow P/tcp     & Allow tcp use of port \texttt{P}.\\
+deny P          & Black list the port \texttt{P}.\\
+deny P/tcp      & Deny tcp use of port \texttt{P}.\\
+logging on      & Enable the logging of machine trafic.\\
+\end{tabular}
+
 
 \subsection{SSH connection}
 \begin{tabular}{C L}
