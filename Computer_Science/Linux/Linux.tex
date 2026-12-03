@@ -251,7 +251,7 @@ curl ifconfig.me    & Display machine's public IPv4 address.\\
 \end{tabular}
 
 \subsubsection{Networking Security}
-\subsubsection{ufw}
+\textbf{ufw}\\
 Standing for uncomplicated firewall, \texttt{ufw} is a easy to use netfilter firewall. All the following commends must be preceded by \texttt{ufw}:
 \begin{tabular}{C L}
 enable          &  Enable with the default setup.\\
@@ -263,6 +263,7 @@ allow P/tcp     & Allow tcp use of port \texttt{P}.\\
 deny P          & Black list the port \texttt{P}.\\
 deny P/tcp      & Deny tcp use of port \texttt{P}.\\
 logging on      & Enable the logging of machine trafic.\\
+allow from i    & Enable the specific ip address \texttt{i}.\\
 \end{tabular}
 
 
@@ -467,7 +468,7 @@ Examples for the commands above that are listed without a concrete use.
     sudo passwd tom          & Change \texttt{tom}'s password. \\
     su - tom                 & Become user \texttt{tom}. \\
     chown tom notes.txt      & Make \texttt{tom} the owner. \\
-    chown tom:staff notes.txt & Set owner \texttt{tom}, group \texttt{staff}. \\
+    chown tom:staff notes.txt& Set owner \texttt{tom}, group \texttt{staff}. \\
     chmod u+x script.sh      & Owner may execute the script. \\
     chmod g-w notes.txt      & Group may no longer write. \\
     chmod o=r notes.txt      & Others may only read. \\
