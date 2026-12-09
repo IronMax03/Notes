@@ -1,4 +1,4 @@
-\documentclass[5pt]{article}
+\documentclass[8pt]{extarticle}
 \usepackage{multicol,multirow}
 \usepackage{graphicx} % Required for inserting images
 \usepackage[margin=0.75cm]{geometry}
@@ -23,8 +23,8 @@
 \definecolor{LightGray}{gray}{0.9}
 
 \usepackage{minted}
-\newcolumntype{L}{>{\footnotesize}l}
-\newcolumntype{C}{>{\ttfamily\footnotesize}l}
+\newcolumntype{L}{l}
+\newcolumntype{C}{>{\ttfamily}l}
 
 \DeclarePairedDelimiter\abs{\lvert}{\rvert}%
 \DeclarePairedDelimiter\norm{\lVert}{\rVert}%
@@ -32,6 +32,7 @@
 \makeatletter
 \let\oldabs\abs
 \def\abs{\@ifstar{\oldabs}{\oldabs*}}
+\makeatother
 
 \newcommand{\tr}[3]{
 \begin{tikzpicture}[scale=0.40]
@@ -48,133 +49,151 @@
 
 
 \begin{center}
-     \Large{\textbf{Machine Learning in Python}}\\
-     \small{Last Update: \today}\hfill\small{ Maximilien Notz}
-     \noindent\rule{20.2cm}{0.4pt}
+     {\Large\textbf{Machine Learning in Python}}\\
+     {\small Last Update: \today}\hfill{\small Maximilien Notz}\\
+     \noindent\rule{\linewidth}{0.4pt}
 \end{center}
 
 
 \begin{multicols}{2}
 \setcounter{secnumdepth}{0}
 
-\subsection{Numpy}
+\subsection{NumPy}
 \begin{tabular}{C L}
-.concatenate(lst)        & Concatenate the arrays in \texttt{lst} along axis \texttt{a}.\\
+.concatenate(lst,axis=a) & Concatenate the arrays in \texttt{lst} along axis \texttt{a}.\\
 .reshape(arr,shape)      & Reshape the array \texttt{arr} to the given \texttt{shape}.\\
 .transpose(arr)          & Transpose the array \texttt{arr}.\\
-.sum(arr)                & Sum the array \texttt{arr} along axis \texttt{a}.\\
-.mean(arr)               & Mean of the array \texttt{arr} along axis \texttt{a}.\\
-.std(arr)                & Standard deviation of the array \texttt{arr} along axis \texttt{a}.\\
-.argmax(arr)             & Return the indices of the maximum values.\\
-.argmin(arr)             & Return the indices of the minimum values.\\
+.sum(arr,axis=a)         & Sum the array \texttt{arr} along axis \texttt{a}.\\
+.mean(arr,axis=a)        & Mean of the array \texttt{arr} along axis \texttt{a}.\\
+.std(arr,axis=a)         & Standard deviation of \texttt{arr} along axis \texttt{a}.\\
+.argmax(arr)             & Return the index of the maximum value.\\
+.argmin(arr)             & Return the index of the minimum value.\\
 .convolve(arr1,arr2)     & Convolve the two arrays \texttt{arr1} and \texttt{arr2}.\\
 \end{tabular}
 
 \subsubsection{np.random}
 \begin{tabular}{C L}
-.seed(seed=S)               & Set the seed to \texttt{S} or reset if \texttt{S} is none.\\
-.random\_sample(size)       & return a np array or \texttt{s} random floats\\
-                            & between \texttt{l} and \texttt{h}.\\
-.randint(low,high,size)     & return a np array or \texttt{s} random integers\\
-                            & between \texttt{l} and \texttt{h}.\\
-.uniform(low,high,size)     & return a uniformaly distributed array of\\
-                            & random floats. \\
-.standard\_normal(size)     & return a array of random floats, standard\\
-                            & normaly distributed.\\
-.shuffle(x)                 & Shufle the array \texttt{x}.\\
-.permutation(m)             & return the indices of random permutation\\
-                            & of a list of \texttt{m} elements. \\
+.seed(seed=S)               & Set the seed to \texttt{S} or reset it if \texttt{S} is \texttt{None}.\\
+.random\_sample(size)       & Return an array of \texttt{size} random floats\\
+                            & in $[0,1)$.\\
+.randint(low,high,size)     & Return an array of \texttt{size} random integers\\
+                            & from \texttt{low} (included) to \texttt{high} (excluded).\\
+.uniform(low,high,size)     & Return an array of uniformly distributed\\
+                            & random floats between \texttt{low} and \texttt{high}.\\
+.standard\_normal(size)     & Return an array of random floats, standard\\
+                            & normally distributed.\\
+.shuffle(x)                 & Shuffle the array \texttt{x} in place.\\
+.permutation(m)             & Return a random permutation of the indices\\
+                            & of a list of \texttt{m} elements.\\
 \end{tabular}
-\footnotesize{\texttt{.choice(a,size=s,replace=True,p=p)}  Generates a random sample of size \texttt{s} from the 1d array a with probability distributions \texttt{p} with replacements or without.\\
-}
+\texttt{.choice(a,size=s,replace=True,p=p)} Generates a random sample of size \texttt{s} from the 1d array \texttt{a} with probability distribution \texttt{p}, with or without replacement.
 
 \subsection{Polars}
 \begin{tabular}{C L}
-.read\_json("file\_name")     &   import json file as datafram.\\
-.read\_csv("file\_name")      &   import csv file as datafram.\\
-.read\_parquet("file\_name")  &   import parquet file as datafram.\\
-.from\_pandas(df)             &   import pandas dataframe \texttt{df} as polars\\
-                              &   dataframe.\\
-.from\_numpy(arr)             &   import numpy array \texttt{arr} as polars\\
-                              &   dataframe.\\
-.col(name)                    &   represent the column with the name \texttt{name}\\
-                              &    from the dataframe.\\
+.read\_json("file\_name")     &   Import a JSON file as a dataframe.\\
+.read\_csv("file\_name")      &   Import a CSV file as a dataframe.\\
+.read\_parquet("file\_name")  &   Import a Parquet file as a dataframe.\\
+.from\_pandas(df)             &   Import the pandas dataframe \texttt{df} as a\\
+                              &   polars dataframe.\\
+.from\_numpy(arr)             &   Import the numpy array \texttt{arr} as a\\
+                              &   polars dataframe.\\
+.col(name)                    &   Represent the column with the name\\
+                              &   \texttt{name} from the dataframe.\\
 \end{tabular}
 
 \subsubsection{Dataframes}
 \begin{tabular}{C L}
-.select(colLst)     &   keep only the columns in \texttt{colLst}.\\
-.with\_columns(exp) &   Create a new coumn from a given expresion.\\
+.select(colLst)     &   Keep only the columns in \texttt{colLst}.\\
+.with\_columns(exp) &   Create a new column from a given expression.\\
 .filter(condition)  &   Filter the dataframe with a given condition.\\
-.explode(col)       &   Explode the column \texttt{col} into multiple rows,\\
-                    &   meaning that the column content become the table.\\
-.groupby(colLst)    &   Group the dataframe by the columns in \texttt{colLst}.\\
-
-.agg(aggLst)        &   Aggregate the grouped dataframe with the list of aggregation functions in \texttt{aggLst}.\\
-.join(df, on=col)   &   Join the dataframe with another dataframe \texttt{df} on the column \texttt{col}.\\
-.as(str)            &   Rename the dataframe to \texttt{str}.\\
-.to\_pandas()       &   Convert the polars dataframe to a pandas dataframe.\\
-.to\_numpy()        &   Convert the polars dataframe to a numpy array.\\
-.lazy()             &   Convert the polars dataframe to a lazy dataframe.\\
-.collect()          &   Collect the lazy dataframe to a polars dataframe.\\
+.explode(col)       &   Explode the list column \texttt{col} into multiple\\
+                    &   rows, one row per list element.\\
+.group\_by(colLst)  &   Group the dataframe by the columns in \texttt{colLst}.\\
+.agg(aggLst)        &   Aggregate the grouped dataframe with the list\\
+                    &   of aggregation functions in \texttt{aggLst}.\\
+.join(df, on=col)   &   Join the dataframe with another dataframe\\
+                    &   \texttt{df} on the column \texttt{col}.\\
+.alias(str)         &   Rename a column or an expression to \texttt{str}.\\
+.to\_pandas()       &   Convert the dataframe to a pandas dataframe.\\
+.to\_numpy()        &   Convert the dataframe to a numpy array.\\
+.lazy()             &   Convert the dataframe to a lazy dataframe.\\
+.collect()          &   Collect the lazy dataframe to a dataframe.\\
 \end{tabular}
 
-\subsection{Pytorch}
-\subsubsection{Tensor}
-Let \texttt{t} be a pytorch tensor and the following are from \texttt{torch}:\\
+\subsection{PyTorch}
+\subsubsection{Devices}
+\texttt{torch.device} are objects used to designate the hardware where a tensor should be stored and computed.
+\begin{minted}[bgcolor=LightGray]{python}
+DEVICE = ("cuda" if torch.cuda.is_available()
+          else "mps" if torch.backends.mps.is_available()
+          else "cpu")
+\end{minted}
+% Devices Table
 \begin{tabular}{C L}
-.randn(s)     & Create a random tensor of rank 1\\
-.ones(s)      & Create a tensor of ones of rank 1\\
-.zeros(s)     & Create a tensor of zeros of rank 1\\
-.cat(lst,dim=d) & Concatenate the tensors in lst along dimension \texttt{d}\\
-.mul(t1,t2)     & Element-wise multiplication of \texttt{t1} and \texttt{t2}\\
-.add(t1,t2)     & Element-wise addition of \texttt{t1}\\
-t.size()     & Return the size of the tensor \texttt{t}\\
-t.view(s)     & Reshape the tensor \texttt{t} to the shape
+.device(n, i)   & Create a device named \texttt{n} with index \texttt{i}.\\
+.cuda(i)        & Send the tensor to the \texttt{i}th local NVIDIA GPU.\\
+                & Equivalent to \texttt{.to(torch.device('cuda', i))}.\\
+.cuda()         & Send the tensor to the current GPU (default \texttt{0}).\\
+.to(d)          & Send a tensor to the device \texttt{d}.\\
+\end{tabular}
+
+\subsubsection{Tensor}
+Let \texttt{t} be a PyTorch tensor and the following are from \texttt{torch}:\\
+\begin{tabular}{C L}
+.randn(s)       & Create a standard normal random tensor of shape \texttt{s}.\\
+.ones(s)        & Create a tensor of ones of shape \texttt{s}.\\
+.zeros(s)       & Create a tensor of zeros of shape \texttt{s}.\\
+.cat(lst,dim=d) & Concatenate the tensors in \texttt{lst} along dimension \texttt{d}.\\
+.mul(t1,t2)     & Element-wise multiplication of \texttt{t1} and \texttt{t2}.\\
+.add(t1,t2)     & Element-wise addition of \texttt{t1} and \texttt{t2}.\\
+t.size()        & Return the size of the tensor \texttt{t}.\\
+t.view(s)       & Reshape the tensor \texttt{t} to the shape \texttt{s}.\\
 \end{tabular}
 
 \subsubsection{Deep Learning}
 All the following are in \texttt{torch.nn}:\\
 \begin{tabular}{C L}
-.linear(m, n)     & Apply a afine linear transformation object with \texttt{m}\\
+.Linear(m, n)     & Apply an affine linear transformation with \texttt{m}\\
                   & inputs and \texttt{n} outputs.\\
-.conv1d(m, n, k)  & Apply 1D convolution with \texttt{m} input chanels and \texttt{n}\\
-                  & output chanels with a kernel \texttt{k}.\\
-.conv2d(m, n, k)  & Apply 2D convolution with \texttt{m} input chanels and \texttt{n}\\
-                  & output chanels with a kernel \texttt{k}.\\
-.conv3d(m, n, k)  & Apply 3D convolution with \texttt{m} input chanels and \texttt{n}\\
-                  & output chanels with a kernel \texttt{k}.\\
+.Conv1d(m, n, k)  & Apply 1D convolution with \texttt{m} input channels and\\
+                  & \texttt{n} output channels with a kernel of size \texttt{k}.\\
+.Conv2d(m, n, k)  & Apply 2D convolution with \texttt{m} input channels and\\
+                  & \texttt{n} output channels with a kernel of size \texttt{k}.\\
+.Conv3d(m, n, k)  & Apply 3D convolution with \texttt{m} input channels and\\
+                  & \texttt{n} output channels with a kernel of size \texttt{k}.\\
 \end{tabular}
-\texttt{print(obj,sep='|',end='.',file=sys.stdout,flush=False)}
-Prints \texttt{obj} to the specified \texttt{file} with a separator \texttt{sep} between objects and an ending character \texttt{end} at the end
+\texttt{print(obj,sep=' ',end='\textbackslash n',file=sys.stdout,flush=False)}
+Prints \texttt{obj} to the specified \texttt{file} with a separator \texttt{sep} between objects and an ending character \texttt{end} at the end.
 
-\subsubsection{Activation Function}
-All \texttt{Pytorch} are not performed in place unless we add the argument \texttt{inplace=False}.\\
+\subsubsection{Activation Functions}
+PyTorch activation functions are not performed in place unless we add the argument \texttt{inplace=True}, which only some of them accept (e.g.\ \texttt{ReLU} and \texttt{LeakyReLU}).\\
 \begin{tabular}{C L}
 .Sigmoid()                      & $\sigma(x)=\frac{1}{1+e^{-x}}$\\
 .ReLU()                         & $\text{ReLU}(x)=\max(0,x)$\\
 .LeakyReLU(negative\_slope=m)   & $\text{LeakyReLU}(x)=\begin{cases}x & x>0\\ mx & x\leq0 \end{cases}$\\
 .Tanh()                         & $\tanh(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}$\\
-.Softmax()                      & $\text{Softmax}(x_i)=\frac{e^{x_i}}{\sum^n_{j=1}e^{x_j}}$
+.Softmax(dim=d)                 & $\text{Softmax}(x_i)=\frac{e^{x_i}}{\sum^n_{j=1}e^{x_j}}$\\
 \end{tabular}
 
 \subsubsection{Regularization}
 \begin{tabular}{C L}
-.Dropout(p=P)   & Dropout regularization with probability \texttt{P}\\
-.BatchNorm()    & Batch normalization\\
+.Dropout(p=P)    & Dropout regularization with probability \texttt{P}.\\
+.BatchNorm1d(n)  & Batch normalization over \texttt{n} features.\\
+.BatchNorm2d(n)  & Batch normalization over \texttt{n} channels (images).\\
 \end{tabular}
 
 \subsubsection{torch.optim}
 \texttt{torch.optim}\\
 \textbf{Optimizers}\\
 \begin{tabular}{C L}
-SGD(p,**hyperparam)    & Create a stochastic gradient decent optimizer.\\
-AdamW(p,**hyperparam)  & Create a adaptive moment estimation optimizer.\\
-\end{tabular}
+SGD(p,**hyperparam)    & Create a stochastic gradient descent optimizer.\\
+AdamW(p,**hyperparam)  & Create an adaptive moment estimation\\
+                       & optimizer with decoupled weight decay.\\
+\end{tabular}\\
 \textbf{Methods}\\
 \begin{tabular}{C L}
-.step()         & \\
-.zero\_grad()    & Stochastic gradient decent.\\
+.step()         & Update the parameters using the gradients.\\
+.zero\_grad()   & Reset the gradients of the parameters.\\
 \end{tabular}
 
 \subsubsection{Simple training loop}
@@ -183,22 +202,22 @@ criterion = nn.CrossEntropyLoss()
 optimizer = optim.Adam(model.parameters(), lr=0.01)
 
 for epoch in range(100):
-    optimizer.zero_grad()          
-    outputs = model(X_train)       
-    loss = criterion(outputs, y_train)  
-    loss.backward()               
-    optimizer.step()   
+    optimizer.zero_grad()
+    outputs = model(X_train)
+    loss = criterion(outputs, y_train)
+    loss.backward()
+    optimizer.step()
 
     if (epoch + 1) % 10 == 0:
-        print(f"Epoch [{epoch+1}/100], Loss: {loss.item():.4f}") 
+        print(f"Epoch [{epoch+1}/100], Loss: {loss.item():.4f}")
 \end{minted}
 
-\subsection{Scikit Learn}
+\subsection{scikit-learn}
 \subsubsection{K-Fold Cross-Validation}
-Snippet for K-Fold Cross-Validation using Scikit Learn:
-\begin{minted}[bgcolor=LightGray]{Python}
+Snippet for K-Fold Cross-Validation using scikit-learn:
+\begin{minted}[bgcolor=LightGray]{python}
 kfold = KFold(n_splits=5, shuffle=True)
-scores = cross_val_score(model, X, y, cv=kfold, 
+scores = cross_val_score(model, X, y, cv=kfold,
     scoring='accuracy')
 
 print("Folds accuracy:", scores)
@@ -207,34 +226,64 @@ print("Mean Accuracy:", np.mean(scores))
 
 \subsection{Optuna}
 Optuna is a powerful hyperparameter optimization framework that automates the process of searching for the best hyperparameters for machine learning models.
+
+\subsubsection{Study}
+\begin{tabular}{C L}
+.optimize(f, n\_trials=n) & Run \texttt{n} trials of the objective \texttt{f}.\\
+.best\_params             & Hyperparameters of the best trial.\\
+.best\_value              & Objective value of the best trial.\\
+.best\_trial              & The best trial itself.\\
+.enqueue\_trial(params)   & Queue a trial using the dict \texttt{params}.\\
+.trials\_dataframe()      & Results as a pandas dataframe.\\
+\end{tabular}
+
+\subsubsection{Trial}
+\begin{tabular}{C L}
+.suggest\_float(n,l,h)        & Float in $[l,h]$ (\texttt{log=True}: log scale).\\
+.suggest\_int(n,l,h)          & Integer in $[l,h]$, bounds included.\\
+.suggest\_categorical(n,lst)  & One of the values in \texttt{lst}.\\
+.report(value,step)           & Report an intermediate value.\\
+.should\_prune()              & \texttt{True} if the trial should stop.\\
+.set\_user\_attr(key,val)     & Store extra info with the trial.\\
+\end{tabular}
+
+\subsubsection{optuna.visualization}
+All take the \texttt{study} as first argument:\\
+\begin{tabular}{C L}
+.plot\_optimization\_history() & Objective value over the trials.\\
+.plot\_param\_importances()    & Importance of each parameter.\\
+.plot\_slice()                 & Objective vs.\ each parameter.\\
+.plot\_contour()               & Objective vs.\ pairs of parameters.\\
+\end{tabular}
+
 \subsubsection{General Shape}
-\begin{minted}[bgcolor=LightGray]{Python}
+\begin{minted}[bgcolor=LightGray]{python}
 def Objective(trial):
     # Define hyperparameters to optimize
     param1 = trial.suggest_float('param1', low, high)
     param2 = trial.suggest_int('param2', low, high)
-        
-    # Create and train your model
+
+    # Create your model
     model = YourModel(_param1=param1, _param2=param2)
+
+    # Train and evaluate the model with cross-validation
     kfold = KFold(n_splits=5, shuffle=True)
-    scores = cross_val_score(model, X, y, cv=kfold, 
+    scores = cross_val_score(model, X, y, cv=kfold,
             scoring='accuracy')
 
-    # Evaluate the model on validation data
-    score = model.score(X_val, y_val)
-        
-    return score
+    return scores.mean()
+
 study = optuna.create_study(direction='maximize')
 study.optimize(Objective, n_trials=100)
 print("Best hyperparameters:", study.best_params)
-fig = optuna.visualization.plot_slice(study, 
+fig = optuna.visualization.plot_slice(study,
     params=["param1", "param2"])
-show(fig)
+fig.show()
 \end{minted}
 
 \subsubsection{Pruning}
 Optuna pruning allows you to stop unpromising trials early, saving computational resources and speeding up the optimization process.
-You can enable pruning by using \texttt{trial.should\_prune()} inside the training loop which method to check if the trial should be pruned.
+You can enable pruning inside the training loop: report an intermediate value with \texttt{trial.report(value, step)}, then use \texttt{trial.should\_prune()} to check if the trial should be pruned and, if so, \texttt{raise optuna.TrialPruned()}.
 
 \subsection{Base Models}
 \subsubsection{XGBoost}
