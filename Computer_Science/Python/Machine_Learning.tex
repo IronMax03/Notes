@@ -153,6 +153,7 @@ t.view(s)       & Reshape the tensor \texttt{t} to the shape \texttt{s}.\\
 \subsubsection{Deep Learning}
 All the following are in \texttt{torch.nn}:\\
 \begin{tabular}{C L}
+.Parameter(t)     & Set the tensor \texttt{t} as a training parameter.\\
 .Linear(m, n)     & Apply an affine linear transformation with \texttt{m}\\
                   & inputs and \texttt{n} outputs.\\
 .Conv1d(m, n, k)  & Apply 1D convolution with \texttt{m} input channels and\\
@@ -164,6 +165,23 @@ All the following are in \texttt{torch.nn}:\\
 \end{tabular}
 \texttt{print(obj,sep=' ',end='\textbackslash n',file=sys.stdout,flush=False)}
 Prints \texttt{obj} to the specified \texttt{file} with a separator \texttt{sep} between objects and an ending character \texttt{end} at the end.
+
+\subsubsection{Reccurent Layer}
+The following clases are part of \texttt{torch.nn.modules.rnn}.\\
+\begin{tabular}{C L}
+.GRU(iS, oS, num\_layers=n)     & Create a GRU with: input size \texttt{iS}, output\\
+                                & size \texttt{oS} and \texttt{n} hiden layers.\\
+.GRUCell(iS, oS)                & Create a single GRU cell with input size \texttt{iS}\\
+                                & and output size \texttt{oS}.\\
+.RNN(iS, oS, num\_layers=n)     & Create a RNN with: input size \texttt{iS}, output \\
+                                & size \texttt{oS} and \texttt{n} hiden layers.\\
+.RNNCell(iS, oS)                & Create a single RNN cell with input size \texttt{iS}\\
+                                & and output size \texttt{oS}.\\
+.LSTM(iS, oS, num\_layers=n)    & Create a LSTM with: input size \texttt{iS}, output\\
+                                & size \texttt{oS} and \texttt{n} hiden layers.\\
+.LSTMCell(iS, oS)               & Create a single LSTM cell with input size \texttt{iS}\\
+                                & and output size \texttt{oS}.\\
+\end{tabular}
 
 \subsubsection{Activation Functions}
 PyTorch activation functions are not performed in place unless we add the argument \texttt{inplace=True}, which only some of them accept (e.g.\ \texttt{ReLU} and \texttt{LeakyReLU}).\\
