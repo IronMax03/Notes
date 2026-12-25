@@ -58,18 +58,78 @@
 \begin{multicols}{2}
 \setcounter{secnumdepth}{0}
 
+\subsection{quick maths}
+\subsubsection{Activation Functions}
+\begin{tabular}{L L L}
+Sigmoid     & $\sigma(x)=\frac{1}{1+e^{-x}}$ & $\sigma'(x)=\sigma(x)(1-\sigma(x))$\\
+Tanh        & $\tanh(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}$ & $\tanh'(x)=1-\tanh^2(x)$\\
+ReLU        & $\text{ReLU}(x)=\max(0,x)$    &   $\text{ReLU}'(x)=\begin{cases}0 & x<0\\ 1 & x>0 \end{cases}$\\
+LeakyReLU   & $\text{LReLU}(x)=\begin{cases}x & x>0\\ mx & x\leq0 \end{cases}$&   $\text{LReLU}'(x)=\begin{cases}m & x<0\\ 1 & x>0 \end{cases}$\\\\
+Softmax     & $\text{Softmax}(x_i)=\frac{e^{x_i}}{\sum^n_{j=1}e^{x_j}}$ &   $\frac{\partial s_i}{\partial z_i}=s_i(\delta_{ij}-s_j)$\\
+\end{tabular}
+$\delta_{ij}$ is the krönecker delta.
+
 \subsection{NumPy}
 \begin{tabular}{C L}
-.concatenate(lst,axis=a) & Concatenate the arrays in \texttt{lst} along axis \texttt{a}.\\
-.reshape(arr,shape)      & Reshape the array \texttt{arr} to the given \texttt{shape}.\\
-.transpose(arr)          & Transpose the array \texttt{arr}.\\
-.sum(arr,axis=a)         & Sum the array \texttt{arr} along axis \texttt{a}.\\
-.mean(arr,axis=a)        & Mean of the array \texttt{arr} along axis \texttt{a}.\\
-.std(arr,axis=a)         & Standard deviation of \texttt{arr} along axis \texttt{a}.\\
-.argmax(arr)             & Return the index of the maximum value.\\
-.argmin(arr)             & Return the index of the minimum value.\\
-.convolve(arr1,arr2)     & Convolve the two arrays \texttt{arr1} and \texttt{arr2}.\\
+.concatenate(lst,axis=a)    & Concatenate the arrays in \texttt{lst} along axis \texttt{a}.\\
+arr.reshape(shape)          & Reshape the array \texttt{arr} to the given \texttt{shape},\\
+                            & when \texttt{-1} is defined as the size of a dimention\\
+                            & it flattens all the remainning dimentions of\\
+                            & the array.\\
+.transpose(arr)             & Transpose the array \texttt{arr}.\\
+.sum(arr,axis=a)            & Sum the array \texttt{arr} along axis \texttt{a}.\\
+.mean(arr,axis=a)           & Mean of the array \texttt{arr} along axis \texttt{a}.\\
+.std(arr,axis=a)            & Standard deviation of \texttt{arr} along axis \texttt{a}.\\
+.argmax(arr)                & Return the index of the maximum value.\\
+.argmin(arr)                & Return the index of the minimum value.\\
+.convolve(arr1,arr2)        & Convolve the two arrays \texttt{arr1} and \texttt{arr2}.\\
+.zeros(s)                   & Create a matrix of dimentions \texttt{s} with $0$ entries.\\
+.ones(s)                    & Create a matrix of dimentions \texttt{s} with $1$ entries.\\
+.eye(n)                     & Create a $\texttt{n}\times\texttt{n}$ identity matrix.\\
+.full(s, v)                 & Create a matrix of dimentions \texttt{s} with all\\
+                            & entries with the value \texttt{v}.\\
 \end{tabular}
+
+\subsubsection{Array broadcasting}
+\textbf{Rule:} compare shapes right to left; dims are compatible if \emph{equal} or \emph{one is 1}
+(missing dims count as 1). Size-1 axes are stretched; result takes the max on each axis. Otherwise \texttt{ValueError}.
+
+\smallskip
+\begin{tabular}{@{}lll@{}}
+\texttt{(2,3) + ()}    & $\to$ \texttt{(2,3)} & scalar to every entry \\
+\texttt{(2,3) + (3,)}  & $\to$ \texttt{(2,3)} & added to each row \\
+\texttt{(2,3) + (2,1)} & $\to$ \texttt{(2,3)} & added to each column \\
+\texttt{(3,1) + (2,)}  & $\to$ \texttt{(3,2)} & both stretch (outer sum) \\
+\texttt{(2,3) + (2,)}  & \textbf{error}       & $3 \neq 2$, neither is 1
+\end{tabular}
+
+\smallskip
+\textbf{Examples} with $A=\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}$:
+\[
+A+\begin{pmatrix}10&20&30\end{pmatrix}=\begin{pmatrix}11&22&33\\14&25&36\end{pmatrix},\qquad
+A+\begin{pmatrix}100\\200\end{pmatrix}=\begin{pmatrix}101&102&103\\204&205&206\end{pmatrix}
+\]
+
+\subsubsection{vectorization}
+The following commend execute in vectorized way (run using SIMD).
+\begin{tabular}{C L}
+.dot(a,b)       &   Compute the dot product between the arrays \texttt{a} and \texttt{b}.\\
+.exp(a)         &   Compute the element-wise exponantial of \texttt{a}.\\
+.log(a)         &   Compute the element-wise natural logarithm of \texttt{a}.\\
+.abs(a)         &   Compute the element-wise absolut value of \texttt{a}.\\
+.maximum(a,b)   &   Compute the element-wise absolut value of pairs $\texttt{a}_i$\\
+                &   and $\texttt{b}_i$.
+\end{tabular}
+
+\subsubsection{np.linalg}
+This package contein multiple linear algebra functionality.
+\begin{tabular}{C L}
+.norm(x, axis=a, keepdim=true)  &   return the norm of all vectors around\\
+                                &   the axis \texttt{a} (0 -> raws, 1 -> columns, etc...),\\
+                                &   when keepdim is \texttt{false} the output\\
+                                &   is automatically reshaped as \texttt{(n)}\\
+\end{tabular}
+
 
 \subsubsection{np.random}
 \begin{tabular}{C L}
@@ -85,6 +145,7 @@
 .shuffle(x)                 & Shuffle the array \texttt{x} in place.\\
 .permutation(m)             & Return a random permutation of the indices\\
                             & of a list of \texttt{m} elements.\\
+.rand(x,y)                  & Create a matrix with random entries in $[0,1]$ and dimentions $\texttt{x}\times\texttt{y}$.\\
 \end{tabular}
 \texttt{.choice(a,size=s,replace=True,p=p)} Generates a random sample of size \texttt{s} from the 1d array \texttt{a} with probability distribution \texttt{p}, with or without replacement.
 
@@ -137,12 +198,22 @@ DEVICE = ("cuda" if torch.cuda.is_available()
 .to(d)          & Send a tensor to the device \texttt{d}.\\
 \end{tabular}
 
-\subsubsection{Tensor}
+\subsubsection{Tensor Instantiation}
 Let \texttt{t} be a PyTorch tensor and the following are from \texttt{torch}:\\
 \begin{tabular}{C L}
+.tensor(data)   & .\\
+.as\_tensor()   & .\\
+.from\_numpy()  & .\\
+.rand()         & .\\
 .randn(s)       & Create a standard normal random tensor of shape \texttt{s}.\\
+.randint()      & .\\
+.randperm()     & .\\
+.normal(m, s)   & Return a random tensor normally distributed with the tensors \texttt{m} and \texttt{s} as the mean and the standart deviation.\\
 .ones(s)        & Create a tensor of ones of shape \texttt{s}.\\
 .zeros(s)       & Create a tensor of zeros of shape \texttt{s}.\\
+\end{tabular}
+
+\begin{tabular}{C L}
 .cat(lst,dim=d) & Concatenate the tensors in \texttt{lst} along dimension \texttt{d}.\\
 .mul(t1,t2)     & Element-wise multiplication of \texttt{t1} and \texttt{t2}.\\
 .add(t1,t2)     & Element-wise addition of \texttt{t1} and \texttt{t2}.\\
@@ -185,10 +256,10 @@ The following clases are part of \texttt{torch.nn.modules.rnn}.\\
 
 \subsubsection{Activation Functions}
 PyTorch activation functions are not performed in place unless we add the argument \texttt{inplace=True}, which only some of them accept (e.g.\ \texttt{ReLU} and \texttt{LeakyReLU}).\\
-\begin{tabular}{C L}
-.Sigmoid()                      & $\sigma(x)=\frac{1}{1+e^{-x}}$\\
+\begin{tabular}{C L L}
+.Sigmoid()                      & $\sigma(x)=\frac{1}{1+e^{-x}}$ & $\sigma'(x)=\sigma(x)(1-\sigma(x))$\\
 .ReLU()                         & $\text{ReLU}(x)=\max(0,x)$\\
-.LeakyReLU(negative\_slope=m)   & $\text{LeakyReLU}(x)=\begin{cases}x & x>0\\ mx & x\leq0 \end{cases}$\\
+.LeakyReLU(negative\_slope=m)   & $\text{LReLU}(x)=\begin{cases}x & x>0\\ mx & x\leq0 \end{cases}$\\
 .Tanh()                         & $\tanh(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}$\\
 .Softmax(dim=d)                 & $\text{Softmax}(x_i)=\frac{e^{x_i}}{\sum^n_{j=1}e^{x_j}}$\\
 \end{tabular}
